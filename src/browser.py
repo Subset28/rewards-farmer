@@ -6,6 +6,7 @@ explain a failure instead of dumping a traceback.
 
 import logging
 import os
+import threading
 
 from selenium import webdriver
 from selenium.common.exceptions import NoSuchDriverException, WebDriverException
@@ -252,8 +253,9 @@ def build_options(account: accounts.Account) -> webdriver.EdgeOptions:
 		if VIRTUAL_DISPLAY:
 			# If a GPU device is available (e.g. Intel iGPU passed through from Synology DS1019+),
 			# allow Edge to use true hardware acceleration. Otherwise fall back to SwiftShader.
-			options.add_argument("--ignore-gpu-blocklist")
-			if not has_gpu_device():
+			if has_gpu_device():
+				options.add_argument("--ignore-gpu-blocklist")
+			else:
 				options.add_argument("--use-angle=swiftshader")
 				options.add_argument("--enable-unsafe-swiftshader")
 		else:
@@ -264,6 +266,8 @@ def build_options(account: accounts.Account) -> webdriver.EdgeOptions:
 		options.add_argument(f"--window-size={window_size}")
 		options.add_argument("--no-sandbox")
 		options.add_argument("--disable-dev-shm-usage")
+		options.add_argument("--renderer-process-limit=2")
+		options.add_argument("--js-flags=--max-old-space-size=512")
 
 	return options
 
@@ -394,19 +398,40 @@ def hide_driver_markers(driver, account_name: str) -> None:
 			)
 
 
+CLOSE_QUIT_TIMEOUT_SECONDS = 10.0
+COMMAND_TIMEOUT_SECONDS = 45.0
+
+
 def close_driver(driver, account_name: str = "", user_data_dir: str | None = None) -> None:
 	"""Safely shut down the driver and terminate any lingering browser or driver processes."""
 	if driver is None:
 		return
 
+	quit_error: list[Exception] = []
+
+	def _quit():
+		try:
+			driver.quit()
+		except Exception as exc:
+			quit_error.append(exc)
+
 	try:
-		driver.quit()
-	except Exception as exc:
-		logger.warning(
-			"%s: the driver did not shut down cleanly: %s",
-			account_name,
-			log_utils.exception_summary(exc),
-		)
+		thread = threading.Thread(target=_quit, daemon=True)
+		thread.start()
+		thread.join(timeout=CLOSE_QUIT_TIMEOUT_SECONDS)
+
+		if thread.is_alive():
+			logger.warning(
+				"%s: driver.quit() timed out after %.0fs; forcing process termination.",
+				account_name,
+				CLOSE_QUIT_TIMEOUT_SECONDS,
+			)
+		elif quit_error:
+			logger.warning(
+				"%s: the driver did not shut down cleanly: %s",
+				account_name,
+				log_utils.exception_summary(quit_error[0]),
+			)
 	finally:
 		try:
 			if hasattr(driver, "service") and getattr(driver.service, "process", None):
@@ -436,6 +461,13 @@ def start_driver(account: accounts.Account):
 
 	try:
 		driver = webdriver.Edge(options=build_options(account), service=build_service())
+		try:
+			if hasattr(driver, "command_executor") and hasattr(driver.command_executor, "set_timeout"):
+				driver.command_executor.set_timeout(COMMAND_TIMEOUT_SECONDS)
+			driver.set_page_load_timeout(60)
+			driver.set_script_timeout(45)
+		except Exception:
+			pass
 		hide_driver_markers(driver, account.name)
 
 		return driver
