@@ -107,3 +107,7 @@ Reach Gold on every account; keep perfecting how natural the behavior is; keep t
   output to a file, check the exit code, then commit. Never kill containers by a filter with `-q --format`.
 - Personalization is the only path: no generic fallback, no toggle that can be wrong.
 - Stop on any sign of trouble (`safety.py`); recommend, then wait for the owner on anything about an account.
+
+## Redemption log
+
+- `2026-12-13`: `default` (`ayaan.yadav@outlook.com`, Armaan's Phone) — **Redeemed** ($15 Amazon Gift Card: $10 + $5, 19,500 pts); **unclaimed** (still needs to be claimed via RewardLink over cellular data).
