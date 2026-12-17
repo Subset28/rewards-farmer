@@ -111,6 +111,7 @@ Reach Gold on every account; keep perfecting how natural the behavior is; keep t
 ## Redemption log
 
 - **Custom Amazon Redemption Rate:** Microsoft Rewards supports custom dollar-amount Amazon Gift Card redemptions at **1,300 points per $1** with a **$5 minimum (6,500 points)**—no need to wait for fixed $5/$10 tiers once above 6,500 pts.
-- `2026-12-13`: `default` (`ayaan.yadav@outlook.com`, Armaan's Phone) — **Redeemed** ($15 Amazon Gift Card: $10 + $5, 19,500 pts); **unclaimed** (still needs to be claimed via RewardLink over cellular data).
-- `2026-12-13`: `third` (`gal.axygamer28000@gmail.com`, Mom's Phone) — **Redeemed** ($17 Amazon Gift Card, 22,100 pts); **unclaimed** (still needs to be claimed via RewardLink over cellular data).
-- `2026-12-13`: `fourth` (`g.alaxy.gamer28000@gmail.com`, Dad's Phone) — **Redeemed** ($12 Amazon Gift Card, 15,600 pts); **unclaimed** (still needs to be claimed via RewardLink over cellular data).
+- `2026-12-13`: `default` (`ayaan.yadav@outlook.com`, Armaan's Phone) — **Claimed** ($15 Amazon Gift Card, 19,500 pts) on Amazon.
+- `2026-12-13`: `third` (`gal.axygamer28000@gmail.com`, Mom's Phone) — **Claimed** ($17 Amazon Gift Card, 22,100 pts) on Amazon. *(Account later suspended `2026-12-16`.)*
+- `2026-12-13`: `fourth` (`g.alaxy.gamer28000@gmail.com`, Dad's Phone) — **Claimed** ($12 Amazon Gift Card, 15,600 pts) on Amazon.
+- `2026-12-16`: `second` (`galaxy.gamer28000@gmail.com`) — $18 order canceled at 10:12 AM and account suspended.
